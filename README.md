@@ -1,5 +1,29 @@
 # TM Loop for a-Shell
 
+## Установка на iPhone или iPad
+
+1. Установите [a-Shell mini из App Store](https://apps.apple.com/us/app/a-shell-mini/id1543537943). Откройте приложение и создайте папку для луперов.
+
+   ```sh
+   mkdir -p ~/Documents/swf
+   ```
+
+2. Скачайте [TM-Loop.zip](https://github.com/sttm/tmloop/releases/download/v0.1.0/TM-Loop.zip) и распакуйте архив в приложении **Файлы**.
+3. Переместите файл `tmloop` и папку `tmloop_source` в **Файлы → На моём iPhone → a-Shell mini**. Оставьте их рядом. На iPad откройте **На моём iPad**.
+4. Положите свой `looper.swf` в папку `swf` внутри папки приложения. Туда же можно добавлять другие файлы `.swf` и `.lpak`.
+5. Вернитесь в a-Shell mini, установите команду `tmloop` и запустите её.
+
+   ```sh
+   mkdir -p ~/Documents/bin
+   cp ~/Documents/tmloop ~/Documents/bin/tmloop
+   chmod +x ~/Documents/bin/tmloop
+   tmloop
+   ```
+
+6. При первом запуске выберите папку `swf`. Готово. Для следующих запусков достаточно команды `tmloop`.
+
+## About
+
 TM Loop is a scratch-looper player for iPhone and iPad that runs in [a-Shell](https://github.com/holzschu/a-shell) or a-Shell mini. It plays the audio inside Flash SWF and LPAK loopers and keeps the library in a folder you choose.
 
 - Browse by cover art or in a list. Sort loops by track number, BPM, or musical key.
