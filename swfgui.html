@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07110f">
+<title>TM Loop</title>
+<link rel="icon" type="image/svg+xml" href="tm-mark.svg">
+<link rel="stylesheet" href="swfgui.css">
+<script src="analysis/client.js" defer></script>
+<script src="audio-dsp/client.js" defer></script>
+<script src="swfgui.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand" role="img" aria-label="TM Loop"><span class="brand-word">TM</span><svg class="brand-mark" viewBox="86 56 1082 1142" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M 888 61 L 920 60 L 937 63 L 958 70 L 990 88 L 1004 99 L 1023 118 L 1042 142 L 1052 143 L 1074 152 L 1087 161 L 1104 178 L 1120 201 L 1129 219 L 1137 242 L 1142 271 L 1142 294 L 1139 316 L 1133 337 L 1123 359 L 1101 386 L 1072 406 L 1056 413 L 1035 419 L 999 422 L 985 420 L 963 413 L 951 413 L 946 418 L 948 429 L 972 461 L 978 485 L 979 505 L 975 557 L 973 620 L 963 731 L 963 739 L 972 760 L 977 783 L 977 798 L 974 812 L 994 804 L 1019 798 L 1064 798 L 1087 804 L 1107 814 L 1118 822 L 1139 845 L 1153 871 L 1160 893 L 1164 916 L 1164 954 L 1157 991 L 1148 1016 L 1136 1039 L 1121 1060 L 1103 1078 L 1081 1093 L 1067 1099 L 1060 1115 L 1047 1136 L 1035 1151 L 1019 1166 L 1004 1176 L 983 1186 L 946 1194 L 914 1194 L 882 1187 L 859 1175 L 838 1156 L 824 1136 L 810 1101 L 806 1077 L 806 1061 L 810 1041 L 808 1026 L 805 1020 L 793 1007 L 735.113 958.491 L 706.96 966.937 L 704 982 L 704 1000 L 708 1014 L 708 1027 L 703 1039 L 691 1051 L 669 1065 L 635 1091 L 604 1119 L 554 1098 L 457 1064 L 414 1046 L 410 1047 L 408 1050 L 390 1061 L 364 1073 L 340 1080 L 318 1083 L 298 1083 L 274 1079 L 252 1071 L 235 1062 L 217 1046 L 207 1027 L 189 1015 L 165 998 L 135 961 L 128 946 L 120 917 L 119 888 L 122 870 L 133 844 L 142 831 L 157 816 L 182 799 L 208 786 L 237 775 L 232 569 L 215 571 L 190 569 L 168 563 L 147 552 L 124 532 L 108 510 L 99 492 L 91 464 L 90 426 L 95 402 L 109 370 L 119 356 L 130 345 L 133 322 L 146 294 L 166 272 L 192 254 L 213 244 L 231 238 L 264 232 L 297 232 L 311 234 L 331 239 L 355 250 L 371 261 L 386 276 L 399 300 L 441 285 L 496 271 L 551 262 L 590 258 L 630 256 L 688 257 L 735 261 L 770 267 L 778 270 L 788 270 L 794 266 L 796 259 L 789 245 L 782 222 L 780 208 L 780 179 L 785 152 L 792 132 L 808 104 L 829 83 L 856 68 L 876 62 Z M 897 109 L 880 112 L 867 118 L 849 134 L 837 156 L 830 184 L 830 212 L 838 240 L 848 256 L 887 300 L 887 303 L 877 299 L 850 280 L 847 280 L 828 301 L 828 303 L 820 310 L 818 315 L 832 326 L 887 384 L 889 384 L 912 361 L 915 361 L 901 394 L 903 394 L 944 351 L 968 365 L 994 371 L 1012 371 L 1029 368 L 1043 363 L 1057 355 L 1066 348 L 1079 333 L 1088 315 L 1092 297 L 1092 276 L 1088 255 L 1080 234 L 1072 220 L 1064 209 L 1047 194 L 997 188 L 985 184 L 974 177 L 964 164 L 962 151 L 976 153 L 997 166 L 999 165 L 974 137 L 953 122 L 924 111 Z M 279 280 L 249 285 L 224 296 L 208 308 L 194 323 L 181 348 L 179 356 L 179 373 L 188 399 L 202 418 L 200 419 L 193 416 L 182 407 L 173 392 L 168 377 L 166 377 L 144 416 L 138 437 L 138 457 L 147 483 L 163 502 L 173 509 L 189 516 L 218 520 L 231 519 L 250 514 L 260 509 L 270 501 L 272 484 L 279 455 L 282 450 L 285 451 L 284 475 L 275 554 L 272 622 L 273 735 L 280 821 L 308 845 L 342 868 L 340 919 L 341 961 L 362 969 L 362 886 L 366 885 L 373 890 L 378 901 L 376 976 L 404 987 L 406 913 L 408 904 L 411 904 L 418 914 L 421 930 L 418 982 L 419 995 L 457 1008 L 457 940 L 460 933 L 466 931 L 470 934 L 471.882 945.822 L 470 1012 L 506 1024 L 505 959 L 507 950 L 510 944 L 514 941 L 520 950 L 522 960 L 519 1031 L 551 1042 L 550 970 L 554 950 L 556 946 L 560 944 L 566 954 L 569 974 L 564 1048 L 583 1057 L 594 1060 L 594 959 L 603 945 L 658 940 L 724 927 L 780 908 L 826 885 L 873 853 L 903 826 L 905 826 L 920 810 L 927 797 L 930 784 L 929 765 L 925 751 L 923 747 L 893 746 L 842 739 L 761 719 L 747 753 L 729 782 L 717 797 L 691 821 L 660 839 L 623 850 L 581 851 L 548 843 L 521 828 L 500 802 L 492 777 L 488 734 L 490 696 L 493 668 L 502 629 L 511 601 L 506 598 L 460 551 L 416 494 L 394 459 L 375 422 L 356 371 L 350 372 L 320 387 L 286 410 L 282 411 L 280 409 L 290 394 L 309 375 L 349 348 L 349 345 L 342 335 L 327 319 L 308 305 L 290 296 L 290 292 L 309 295 L 330 304 L 343 315 L 355 336 L 358 338 L 358 335 L 348 310 L 332 293 L 322 287 L 306 282 Z M 643 307 L 573 311 L 511 320 L 437 338 L 390 356 L 395 378 L 408 411 L 425 444 L 443 473 L 479 521 L 525 570 L 544 584 L 592 612 L 685 656 L 757 683 L 808 698 L 847 707 L 897 713 L 919 712 L 923 611 L 929 525 L 929 498 L 926 482 L 918 467 L 897 441 L 872 405 L 851 381 L 851 379 L 844 373 L 844 371 L 823 349 L 792 325 L 775 318 L 733 312 L 687 308 Z M 285 609 L 295 617 L 323 643 L 332 653 L 350 676 L 349 679 L 339 686 L 333 699 L 333 715 L 337 725 L 346 732 L 359 730 L 366 722 L 368 716 L 368 704 L 371 703 L 417 763 L 418 767 L 415 770 L 405 772 L 394 768 L 389 770 L 379 781 L 370 786 L 348 787 L 333 782 L 314 767 L 300 744 L 293 719 L 292 694 L 296 674 L 301 664 L 301 660 L 285 626 Z M 432.825 786.666 L 444.862 774.628 L 464 787 L 474 813 L 479 841 L 467 849 L 453 853 L 442 823 L 432 846 L 424 835 L 419 819 L 424 806 Z M 245 824 L 226 829 L 206 839 L 193 848 L 177 866 L 169 886 L 168 903 L 170 915 L 180 939 L 196 960 L 214 974 L 216 974 L 215 962 L 217 952 L 220 946 L 225 942 L 225 965 L 229 980 L 234 990 L 240 999 L 253 1012 L 277 1026 L 303 1032 L 320 1032 L 337 1029 L 358 1020 L 375 1005 L 380 996 L 343 982 L 330 971 L 326 963 L 324 954 L 324 930 L 328 879 L 314 871 L 271 830 L 256 824 Z M 1031 848 L 1001 854 L 975 869 L 950 895 L 933 921 L 924 939 L 922 939 L 920 912 L 911 931 L 907 936 L 905 936 L 908 911 L 911 901 L 898.401 874.032 L 846.318 907.815 L 787 941 L 836 977 L 856 999 L 862 1016 L 862 1040 L 857 1063 L 857 1079 L 860 1093 L 868 1111 L 876 1122 L 895 1136 L 915 1142 L 944 1142 L 972 1134 L 993 1122 L 1013 1102 L 1022 1083 L 1022 1079 L 1010 1079 L 1003 1076 L 1001 1070 L 1031 1062 L 1061 1045 L 1084 1023 L 1103 992 L 1111 970 L 1116 942 L 1115 917 L 1109 895 L 1096 873 L 1080 859 L 1062 851 Z M 652.062 981.013 L 618.278 975.383 L 619.686 1037.319 L 646 1022 L 653 1015 L 656 1009 L 654.877 997.905 Z"/></svg><i class="brand-word">LOOP</i></div>
+  </header>
+  <nav class="library-tabs" aria-label="Main navigation">
+    <button type="button" data-page="library" aria-current="page" aria-controls="library-view">Library</button>
+    <button type="button" data-page="tablist" aria-controls="tablist-view">Tablist</button>
+    <button type="button" data-page="settings" aria-controls="settings-view">Settings</button>
+  </nav>
+  <div id="library-view" class="layout">
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div style="display: flex; justify-content: space-between;">
+      <div class="section-label"><h1 id="library-title">Library</h1><span id="library-count"></span></div>
+      <div class="view-switch" role="group" aria-label="Library display">
+        <button type="button" data-view="coverflow" aria-pressed="true" aria-controls="coverflow-view"><svg fill="#ffd83d" width="20px" height="20px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 19h2c0 1.103.897 2 2 2h8c1.103 0 2-.897 2-2h2c1.103 0 2-.897 2-2V7c0-1.103-.897-2-2-2h-2c0-1.103-.897-2-2-2H8c-1.103 0-2 .897-2 2H4c-1.103 0-2 .897-2 2v10c0 1.103.897 2 2 2zM20 7v10h-2V7h2zM8 5h8l.001 14H8V5zM4 7h2v10H4V7z"/></svg></button>
+        <button type="button" data-view="list" aria-pressed="false" aria-controls="looper-list"><svg fill="#ffd83d" width="20px" height="20px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h2v2H4zm0 5h2v2H4zm0 5h2v2H4zm16-8V6H8.023v2H18.8zM8 11h12v2H8zm0 5h12v2H8z"/></svg></button>
+      </div>
+      </div>
+      <div id="coverflow-view">
+      <div id="flow-touch" class="flow" tabindex="0" aria-label="Looper coverflow" hidden>
+        <div class="flow-cards" id="flow-cards"></div>
+      </div>
+      <div id="flow-controls" class="flow-controls" hidden>
+        <button type="button" id="flow-prev" aria-label="Previous looper">‹</button>
+        <span id="flow-label"></span>
+        <button type="button" id="flow-next" aria-label="Next looper">›</button>
+      </div>
+      <p id="item-meta" class="focus-details" hidden></p>
+      <button type="button" id="open" class="open" hidden>Open looper <span aria-hidden="true">▶</span></button>
+      </div>
+      <ul id="looper-list" class="looper-list" aria-label="Loopers" hidden></ul>
+      <p id="empty" class="empty" hidden></p>
+      <details id="errors" hidden><summary>Library read errors</summary><ul id="error-list"></ul></details>
+    </section>
+    <section class="tracks" aria-labelledby="track-heading">
+      <div class="section-label"><h2 id="track-heading">Loops</h2><div class="track-tools">
+        <span id="track-count"></span>
+        <label id="sort-control" class="sort-control" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 6C2.25 5.58579 2.58579 5.25 3 5.25H20C20.4142 5.25 20.75 5.58579 20.75 6C20.75 6.41421 20.4142 6.75 20 6.75H3C2.58579 6.75 2.25 6.41421 2.25 6ZM2.25 11C2.25 10.5858 2.58579 10.25 3 10.25H12C12.4142 10.25 12.75 10.5858 12.75 11C12.75 11.4142 12.4142 11.75 12 11.75H3C2.58579 11.75 2.25 11.4142 2.25 11ZM2.25 16C2.25 15.5858 2.58579 15.25 3 15.25H11C11.4142 15.25 11.75 15.5858 11.75 16C11.75 16.4142 11.4142 16.75 11 16.75H3C2.58579 16.75 2.25 16.4142 2.25 16Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16.9697 17.5303C17.2626 17.8232 17.7374 17.8232 18.0303 17.5303L20.5303 15.0303C20.8232 14.7374 20.8232 14.2626 20.5303 13.9697C20.2374 13.6768 19.7626 13.6768 19.4697 13.9697L18.25 15.1893V9C18.25 8.58579 17.9142 8.25 17.5 8.25C17.0858 8.25 16.75 8.58579 16.75 9V15.1893L15.5303 13.9697C15.2374 13.6768 14.7626 13.6768 14.4697 13.9697C14.1768 14.2626 14.1768 14.7374 14.4697 15.0303L16.9697 17.5303Z" fill="currentColor"/></svg>
+          <select id="loop-sort" aria-label="Sort loops">
+            <option value="number">Loop number</option>
+            <option value="bpm">BPM</option>
+            <option value="key">Key</option>
+          </select>
+        </label>
+      </div></div>
+      <p id="track-empty" class="empty">Open a looper from the library.</p>
+      <ol id="track-list" aria-label="Loops in the selected looper"></ol>
+    </section>
+  </div>
+  <section id="tablist-view" class="download-view" aria-labelledby="tablist-heading" hidden>
+    <div class="section-label"><h1 id="tablist-heading">Tablist</h1></div>
+    <form id="download-form">
+      <label for="download-url">Tablist looper link</label>
+      <input id="download-url" type="url" maxlength="2048" placeholder="https://tablist.net/looper/…" autocomplete="off" spellcheck="false" required>
+      <div class="tablist-actions">
+        <button id="download-submit" class="open" type="submit">Download Looper</button>
+        <button id="tablist-open" class="quiet" type="button">Open Tablist</button>
+      </div>
+    </form>
+    <p id="download-status" role="status" aria-live="polite"></p>
+    <div class="download-actions">
+      <button id="download-open" class="quiet" type="button" hidden>Show in library</button>
+    </div>
+    <details id="download-log" hidden>
+      <summary>Download log</summary>
+      <textarea id="download-log-text" aria-label="Download log" rows="9" readonly spellcheck="false"></textarea>
+      <button id="copy-download-log" class="quiet" type="button">Copy log</button>
+      <span id="download-log-feedback" role="status"></span>
+    </details>
+  </section>
+  <section id="settings-view" class="settings-view" aria-labelledby="settings-heading" hidden>
+    <div class="section-label"><h1 id="settings-heading">Settings</h1></div>
+    <label class="setting-option" for="reset-speed-on-switch">
+      <span>Reset speed when switching loops</span>
+      <input type="checkbox" role="switch" id="reset-speed-on-switch">
+    </label>
+    <div class="settings-session">
+      <button type="button" id="save-diagnostics" class="quiet">Save diagnostic report</button>
+      <button type="button" id="exit" class="quiet">Exit</button>
+    </div>
+    <p id="diagnostics-feedback" role="status" hidden></p>
+  </section>
+</main>
+<div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+<section class="player" aria-label="Mini player">
+  <div class="player-inner">
+    <div class="player-first">
+      <button type="button" id="player-art-button" class="player-art" aria-label="Show current looper" disabled><img id="player-art" alt="" hidden><span class="brand-mark" aria-hidden="true"></span></button>
+      <div class="now"><strong id="now-track">Select a loop</strong><span id="now-file"></span><small id="dsp-status" aria-live="polite"></small></div>
+      <div class="transport">
+        <button type="button" class="round skip" id="previous" aria-label="Previous loop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-8 6 8 6V6Z"/></svg></button>
+        <button type="button" class="round primary" id="toggle" aria-label="Play" disabled><svg class="play-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z"/></svg><svg class="pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
+        <button type="button" class="round skip" id="next" aria-label="Next loop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l8 6-8 6V6Z"/></svg></button>
+      </div>
+    </div>
+    <div class="speed-control">
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="-100" max="100" step="1" value="0" aria-valuetext="1.00×">
+      <button type="button" class="speed-value" id="reset-speed" aria-label="Reset speed" title="Reset speed">1.00×</button>
+    </div>
+  </div>
+</section>
+</body>
+</html>

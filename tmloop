@@ -1,0 +1,112 @@
+#!/bin/sh
+# TM Loop launcher for a-Shell.
+set -eu
+
+usage() {
+    printf '%s\n' 'Usage: tmloop [-r|-p|-u|-h]' \
+        '  tmloop     open the saved folder or choose one on first launch' \
+        '  tmloop -r  choose a new library folder' \
+        '  tmloop -p  use and save the current folder' \
+        '  tmloop -u  recheck runtime dependencies and show their versions'
+}
+
+check_dependencies() {
+    if ! command -v python3 >/dev/null 2>&1 || ! PYTHON_VERSION="$(python3 --version 2>&1)"; then
+        echo 'Python 3 is unavailable. Update a-Shell or a-Shell mini.'
+        return 1
+    fi
+    if ! command -v ffmpeg >/dev/null 2>&1; then
+        echo 'FFmpeg is unavailable. Update a-Shell or a-Shell mini.'
+        return 1
+    fi
+    for FILE in swfgui.html swfgui.js swfgui.css tmloop_tablist_bridge.js tmloop_tablist_layout.js vendor/mutagen/__init__.py \
+        analysis/client.js analysis/keybpm-worker.js analysis/essentia.js-core.js \
+        analysis/essentia-wasm.web.js analysis/essentia-wasm.web.wasm \
+        audio-dsp/client.js audio-dsp/render-worker.js audio-dsp/rubberband.wasm; do
+        if [ ! -s "$APP/$FILE" ]; then
+            printf 'Missing app file: %s. Extract TM-Loop.zip again.\n' "$FILE"
+            return 1
+        fi
+    done
+    SIGNATURE="$APP|$PYTHON_VERSION"
+    if [ "$1" != "-u" ] && [ -f "$DEPS_MARKER" ] && [ "$(cat "$DEPS_MARKER")" = "$SIGNATURE" ]; then
+        return 0
+    fi
+    rm -f "$DEPS_MARKER" || return 1
+    echo 'Checking TM Loop dependencies…'
+    if ! python3 -B -c '
+import sys
+if sys.version_info < (3, 10):
+    sys.exit("TM Loop requires Python 3.10 or later.")
+sys.path.insert(0, sys.argv[1])
+import swfgui
+import tmloop_launch
+import mutagen
+print("  Python " + sys.version.split()[0])
+print("  Mutagen " + mutagen.version_string + " (bundled)")
+' "$APP"; then
+        echo 'The Python runtime or bundled modules are unavailable. Check a-Shell and the extracted ZIP.'
+        return 1
+    fi
+    if ! FFMPEG_VERSION="$(ffmpeg -version 2>&1)"; then
+        echo 'FFmpeg cannot start. Update a-Shell or a-Shell mini and run tmloop -u.'
+        return 1
+    fi
+    printf '%s\n' "$FFMPEG_VERSION" | sed -n '1p'
+    echo '  Essentia and Rubber Band (bundled)'
+    printf '%s\n' "$SIGNATURE" > "$DEPS_MARKER" || return 1
+    echo 'TM Loop dependencies are ready.'
+}
+[ "$#" -le 1 ] || { usage; exit 2; }
+case "${1:-}" in
+    ""|-r|-p|-u) ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage; exit 2 ;;
+esac
+
+# a-Shell's native folder picker changes the physical working directory.
+cd -P . || exit 1
+START="$PWD"
+DOCS="$(cd "$HOME/Documents" && pwd -P)" || exit 1
+CANDIDATE="$(cd "$(dirname "$0")" && pwd -P)" || exit 1
+APP=
+for SOURCE in "$CANDIDATE/tmloop_source" "$DOCS/tmloop_source" "$CANDIDATE" "$DOCS/TM-Loop"; do
+    if [ -f "$SOURCE/swfgui.py" ]; then
+        APP="$SOURCE"
+        break
+    fi
+done
+if [ -z "$APP" ]; then
+    echo 'Extract TM-Loop.zip and keep tmloop next to the tmloop_source folder.'
+    exit 1
+fi
+
+CONFIG="$DOCS/.tmloop"
+SAVED="$CONFIG/folder"
+DEPS_MARKER="$CONFIG/dependencies-ok"
+mkdir -p "$CONFIG"
+check_dependencies "${1:-}" || exit 1
+if [ "${1:-}" = -u ]; then
+    exit 0
+fi
+FOLDER=
+if [ "${1:-}" = -p ]; then
+    FOLDER="$START"
+elif [ "${1:-}" != -r ] && [ -f "$SAVED" ]; then
+    IFS= read -r FOLDER < "$SAVED" || FOLDER=
+fi
+
+if [ ! -d "$FOLDER" ]; then
+    cd "$CONFIG" || exit 1
+    command -v pickFolder >/dev/null || { echo 'The system folder picker is available in a-Shell.'; exit 1; }
+    echo 'Choose the folder containing your SWF and LPAK files.'
+    # Invoke in this shell. A subshell would lose the selected directory.
+    if ! pickFolder || ! cd -P . || [ "$PWD" = "$CONFIG" ]; then
+        echo 'Folder selection cancelled. The existing setting was kept.'
+        exit 1
+    fi
+    FOLDER="$PWD"
+fi
+
+python3 -c 'from pathlib import Path; import sys; p=Path(sys.argv[1]); t=p.with_name("folder.tmp"); t.write_text(sys.argv[2]+"\n", encoding="utf-8"); t.replace(p)' "$SAVED" "$FOLDER"
+python3 "$APP/swfgui.py" --handoff "$FOLDER"
